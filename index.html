@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Your personal command centre for discipline, fitness, finance and business.">
+  <title>LEVEL-UP 2027</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-180.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Level-Up home"><span class="brand-mark">L</span><span>LEVEL-UP <small>2027</small></span></a>
+      <div class="top-actions"><button class="icon-btn" id="backupQuick" aria-label="Backup data" title="Backup">⇩</button><button class="avatar" id="openSettings" aria-label="Settings">LU</button></div>
+    </header>
+    <main id="appMain" tabindex="-1">
+      <section class="view active" id="view-home" data-view="home">
+        <div class="greeting"><div><p class="eyebrow" id="todayLabel">YOUR DAY, YOUR DIRECTION</p><h1>Make today <em>count.</em></h1><p class="muted" id="dateLabel"></p></div><span class="day-chip" id="streakChip">🔥 0 day streak</span></div>
+        <div class="hero-card">
+          <div class="hero-copy"><p class="eyebrow">TODAY'S PROGRESS</p><div class="progress-number"><strong id="dailyPercent">0%</strong><span>completed</span></div><p class="muted" id="dailySummary">Start with one intentional action.</p></div>
+          <div class="ring" id="dailyRing" role="img" aria-label="Daily progress 0 percent"><div><strong id="ringPercent">0%</strong><small>DAILY</small></div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">◈</span><p class="muted">Income this month</p><strong id="homeIncome">₦0</strong></article>
+          <article class="stat-card"><span class="stat-icon green">↗</span><p class="muted">Expenses this month</p><strong id="homeExpenses">₦0</strong></article>
+          <article class="stat-card"><span class="stat-icon orange">⌁</span><p class="muted">Workouts this week</p><strong id="homeWorkouts">0</strong></article>
+          <article class="stat-card"><span class="stat-icon blue">◷</span><p class="muted">Upcoming sessions</p><strong id="homeBookings">0</strong></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Today's focus</h2></div><button class="text-btn" data-go="discipline">View all →</button></div>
+        <div class="panel" id="todayTasks"></div>
+        <div class="section-heading"><div><p class="eyebrow">DON'T LOSE SIGHT</p><h2>Coming up</h2></div><button class="text-btn" data-go="appointments">Calendar →</button></div>
+        <div class="panel" id="upcomingPreview"></div>
+        <div class="quote-card"><span>✦ DAILY REMINDER</span><p id="dailyQuote">Small actions, repeated consistently, become a different life.</p></div>
+      </section>
+
+      <section class="view" id="view-discipline" data-view="discipline">
+        <div class="page-heading"><p class="eyebrow">BUILD THE STANDARD</p><h1>Discipline</h1><p class="muted">Consistency over intensity. One day at a time.</p></div>
+        <div class="tabs" id="routineTabs"><button class="tab active" data-routine="all">All</button><button class="tab" data-routine="morning">Morning</button><button class="tab" data-routine="evening">Evening</button><button class="tab" data-routine="anytime">Anytime</button></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">DAILY CHECKLIST</p><h2 id="routineCount">0 completed</h2></div><button class="primary small" id="addTask">＋ Add task</button></div><div id="routineList"></div></div>
+        <div class="section-heading"><div><p class="eyebrow">PERSONAL CHECK-IN</p><h2>Reflection & self-control</h2></div></div>
+        <div class="panel form-panel">
+          <label for="reflection">Daily reflection</label><textarea id="reflection" rows="4" placeholder="What went well? What can you improve tomorrow?"></textarea>
+          <label for="disciplineScore">How disciplined did you feel today?</label><div class="range-row"><input type="range" id="disciplineScore" min="1" max="10" value="5"><strong id="disciplineValue">5/10</strong></div>
+          <label for="habitNote">Self-control / habit note (private)</label><input id="habitNote" placeholder="Optional private note">
+          <button class="primary" id="saveReflection">Save reflection</button>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>Reflection history</h2></div><div id="reflectionHistory" class="empty-state">Your saved reflections will appear here.</div></div>
+      </section>
+
+      <section class="view" id="view-fitness" data-view="fitness">
+        <div class="page-heading"><p class="eyebrow">STRONGER BY DESIGN</p><h1>Fitness</h1><p class="muted">Track the work. Let the results follow.</p></div>
+        <div class="stats-grid"><article class="stat-card"><p class="muted">Workouts this week</p><strong id="fitnessWeek">0</strong></article><article class="stat-card"><p class="muted">Latest body weight</p><strong id="latestWeight">—</strong></article></div>
+        <div class="panel form-panel"><div class="panel-head"><h2>Log a workout</h2></div>
+          <label for="workoutDate">Date</label><input type="date" id="workoutDate">
+          <label for="workoutName">Workout / session name</label><input id="workoutName" placeholder="e.g. Push day">
+          <div class="form-grid"><div><label for="exerciseName">Exercise</label><input id="exerciseName" placeholder="Bench press"></div><div><label for="exerciseSets">Sets</label><input id="exerciseSets" type="number" min="1" placeholder="3"></div><div><label for="exerciseReps">Reps</label><input id="exerciseReps" type="number" min="1" placeholder="10"></div><div><label for="exerciseWeight">Weight (kg)</label><input id="exerciseWeight" type="number" min="0" step="0.5" placeholder="40"></div></div>
+          <button class="primary" id="saveWorkout">Save workout</button>
+        </div>
+        <div class="panel form-panel"><div class="panel-head"><h2>Track body weight</h2></div><div class="inline-form"><input id="bodyWeight" type="number" min="0" step="0.1" placeholder="Weight in kg"><button class="primary" id="saveWeight">Add</button></div><div id="weightHistory" class="history-list"></div></div>
+        <div class="panel"><div class="panel-head"><h2>Workout history</h2></div><div id="workoutHistory" class="history-list empty-state">No workouts logged yet.</div></div>
+      </section>
+
+      <section class="view" id="view-finance" data-view="finance">
+        <div class="page-heading"><p class="eyebrow">KNOW YOUR NUMBERS</p><h1>Finance</h1><p class="muted">Every naira accounted for.</p></div>
+        <div class="balance-card"><p class="eyebrow">NET BALANCE THIS MONTH</p><strong id="netBalance">₦0</strong><div class="balance-row"><span>Income <b id="financeIncome">₦0</b></span><span>Expenses <b id="financeExpenses">₦0</b></span></div><div class="balance-row daily-balance"><span>Today in <b id="dailyFinanceIncome">₦0</b></span><span>Today out <b id="dailyFinanceExpenses">₦0</b></span></div></div>
+        <div class="panel"><div class="panel-head"><h2>Monthly cash flow</h2><span class="tag">THIS MONTH</span></div><div id="financeChart" class="chart-bars"><div class="empty-state">Add transactions to see your monthly cash flow.</div></div></div>
+        <div class="panel form-panel"><div class="panel-head"><h2>Add transaction</h2></div>
+          <div class="segmented"><button class="active" data-kind="expense">Expense</button><button data-kind="income">Income</button></div>
+          <label for="transactionDescription">Description</label><input id="transactionDescription" placeholder="What was this for?">
+          <div class="form-grid"><div><label for="transactionAmount">Amount (₦)</label><input id="transactionAmount" type="number" min="0" step="0.01" placeholder="0.00"></div><div><label for="transactionCategory">Category</label><select id="transactionCategory"><option>Food</option><option>Transport</option><option>Personal</option><option>Gym</option><option>Business</option><option>Equipment</option><option>Salary</option><option>Tattoo income</option><option>Other</option></select></div></div>
+          <label for="transactionDate">Date</label><input id="transactionDate" type="date"><button class="primary" id="saveTransaction">Save transaction</button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Transactions</h2></div><button class="text-btn" id="exportCsv">Export CSV ↓</button></div>
+        <div class="panel"><div id="transactionHistory" class="history-list empty-state">No transactions yet.</div></div>
+      </section>
+
+      <section class="view" id="view-business" data-view="business">
+        <div class="page-heading"><p class="eyebrow">CREATE. CONNECT. GROW.</p><h1>Business</h1><p class="muted">Your tattoo work, organised.</p></div>
+        <div class="stats-grid"><article class="stat-card"><p class="muted">Booked revenue</p><strong id="businessRevenue">₦0</strong></article><article class="stat-card"><p class="muted">Outstanding</p><strong id="businessOutstanding">₦0</strong></article></div>
+        <div class="panel form-panel"><div class="panel-head"><h2>New client booking</h2></div>
+          <label for="clientName">Client name</label><input id="clientName" placeholder="Client's name">
+          <label for="tattooDetails">Tattoo / session details</label><input id="tattooDetails" placeholder="Design or placement">
+          <div class="form-grid"><div><label for="sessionDate">Session date</label><input id="sessionDate" type="date"></div><div><label for="bookingAmount">Booking amount (₦)</label><input id="bookingAmount" type="number" min="0" placeholder="0"></div><div><label for="depositAmount">Deposit received (₦)</label><input id="depositAmount" type="number" min="0" placeholder="0"></div><div><label for="bookingStatus">Status</label><select id="bookingStatus"><option>Booked</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div></div>
+          <button class="primary" id="saveBooking">Save booking</button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">CLIENT PIPELINE</p><h2>Bookings</h2></div></div><div class="panel"><div id="bookingHistory" class="history-list empty-state">No bookings yet.</div></div>
+        <div class="panel form-panel"><div class="panel-head"><h2>Content goals</h2></div><label for="contentGoal">What content will you create?</label><input id="contentGoal" placeholder="e.g. Film a tattoo conversation"><button class="primary" id="saveContent">Add content goal</button><div id="contentList" class="history-list"></div></div>
+      </section>
+
+      <section class="view" id="view-appointments" data-view="appointments">
+        <div class="page-heading"><p class="eyebrow">MAKE ROOM FOR WHAT MATTERS</p><h1>Appointments</h1><p class="muted">Plan ahead. Let Calendar handle dependable alerts.</p></div>
+        <div class="panel form-panel"><div class="panel-head"><h2>New appointment</h2></div>
+          <label for="appointmentTitle">Title</label><input id="appointmentTitle" placeholder="Appointment title">
+          <label for="appointmentDescription">Description</label><textarea id="appointmentDescription" rows="2" placeholder="Details, location or notes"></textarea>
+          <div class="form-grid"><div><label for="appointmentDate">Date</label><input type="date" id="appointmentDate"></div><div><label for="appointmentTime">Time</label><input type="time" id="appointmentTime"></div></div>
+          <div class="form-grid"><div><label for="appointmentType">Type</label><select id="appointmentType"><option>Personal</option><option>Business</option><option>Health</option><option>Other</option></select></div><div><label for="appointmentReminder">Reminder preference</label><select id="appointmentReminder"><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></div></div>
+          <button class="primary" id="saveAppointment">Save appointment</button>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>Upcoming appointments</h2></div><div id="appointmentList" class="history-list empty-state">No appointments yet.</div></div>
+      </section>
+
+      <section class="view" id="view-progress" data-view="progress">
+        <div class="page-heading"><p class="eyebrow">HONEST REVIEW. BETTER NEXT WEEK.</p><h1>Progress</h1><p class="muted">Your weekly accountability checkpoint.</p></div>
+        <div class="panel form-panel"><div class="panel-head"><h2>Sunday weekly review</h2><span class="tag">WEEKLY</span></div>
+          <label for="reviewWeek">Week ending</label><input type="date" id="reviewWeek">
+          <div class="form-grid"><div><label for="reviewRoutine">Routine consistency (%)</label><input id="reviewRoutine" type="number" min="0" max="100" placeholder="0–100"></div><div><label for="reviewGym">Gym consistency (%)</label><input id="reviewGym" type="number" min="0" max="100" placeholder="0–100"></div><div><label for="reviewFinance">Financial performance (%)</label><input id="reviewFinance" type="number" min="0" max="100" placeholder="0–100"></div><div><label for="reviewDiscipline">Personal discipline (%)</label><input id="reviewDiscipline" type="number" min="0" max="100" placeholder="0–100"></div><div><label for="reviewSpiritual">Spiritual growth (%)</label><input id="reviewSpiritual" type="number" min="0" max="100" placeholder="0–100"></div><div><label for="reviewBusiness">Business progress (%)</label><input id="reviewBusiness" type="number" min="0" max="100" placeholder="0–100"></div></div>
+          <label for="reviewWins">Wins this week</label><textarea id="reviewWins" rows="3" placeholder="What are you proud of?"></textarea>
+          <label for="reviewImprove">What needs improvement?</label><textarea id="reviewImprove" rows="3" placeholder="Be honest. What needs to change?"></textarea>
+          <label for="reviewNext">Top priorities for next week</label><textarea id="reviewNext" rows="3" placeholder="Choose your priorities"></textarea>
+          <button class="primary" id="saveReview">Save weekly review</button>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>Review history</h2></div><div id="reviewHistory" class="history-list empty-state">Your weekly reviews will appear here.</div></div>
+      </section>
+
+      <section class="view" id="view-settings" data-view="settings">
+        <div class="page-heading"><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h1>Settings</h1><p class="muted">Back up, restore and manage your app.</p></div>
+        <div class="panel form-panel"><h2>Data protection</h2><p class="muted">Create a complete JSON backup of your LEVEL-UP records. Store it somewhere safe, such as iCloud Drive.</p><button class="primary" id="exportBackup">Download complete backup</button><label class="file-label" for="restoreFile">Restore from backup</label><input type="file" id="restoreFile" accept=".json,application/json"><p class="hint">Restoring replaces the app's current records. Export a backup first if you want to keep them.</p></div>
+        <div class="panel form-panel"><h2>Data management</h2><button class="danger" id="deleteAll">Delete all app data</button><p class="hint">This cannot be undone unless you have a backup.</p></div>
+        <div class="panel"><h2>About</h2><p class="muted">LEVEL-UP 2027 · Version 1.0.0</p><p class="hint">Your records are stored on this device. GitHub Pages does not sync data between devices. iOS Safari cannot guarantee background alarms; export appointments to Apple Calendar for dependable alerts.</p></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-go="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-go="discipline"><span>◎</span><small>Discipline</small></button>
+      <button class="nav-item" data-go="fitness"><span>♧</span><small>Fitness</small></button>
+      <button class="nav-item" data-go="finance"><span>◫</span><small>Finance</small></button>
+      <button class="nav-item" data-go="business"><span>✳</span><small>Business</small></button>
+      <button class="nav-item" data-go="progress"><span>⌁</span><small>Progress</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="taskDialog" class="modal"><form method="dialog" id="taskForm"><div class="modal-head"><h2 id="taskDialogTitle">Add routine task</h2><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="taskId"><label for="taskTitle">Task name</label><input id="taskTitle" required placeholder="e.g. Read 10 pages"><div class="form-grid"><div><label for="taskTime">Time</label><input id="taskTime" type="time"></div><div><label for="taskCategory">Category</label><select id="taskCategory"><option>Morning</option><option>Evening</option><option>Anytime</option><option>Fitness</option><option>Grooming</option><option>Spiritual</option></select></div></div><div class="modal-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveTask" value="save">Save task</button></div></form></dialog>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
